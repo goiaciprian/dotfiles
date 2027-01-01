@@ -8,7 +8,7 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
-zstyle ':autocomplete:*' default-context history-incremental-search-backward
+# zstyle ':autocomplete:*' default-context history-incremental-search-backward
 
 # ── Environment & PATH ────────────────────────────────────
 # Ensure uniqueness across PATH entries
@@ -109,7 +109,7 @@ function misea() {
 FNM_PATH="/home/cipriang/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
-  eval "$(fnm env --use-on-cd --shell zsh)"
+  eval "$(fnm env --use-on-cd --shell zsh --resolve-engines)"
   eval "$(fnm completions --shell zsh)"
 fi
 
@@ -183,8 +183,8 @@ zinit light zdharma-continuum/fast-syntax-highlighting
 #zinit ice atload"zpcdreplay" atclone"./zplug.zsh" atpull"%atclone" src="pnpm-shell-completion.plugin.zsh"
 #zinit light g-plane/pnpm-shell-completion
 
-zinit ice lucid wait'0'
-zinit light joshskidmore/zsh-fzf-history-search
+# zinit ice lucid wait'0'
+# zinit light joshskidmore/zsh-fzf-history-search
 
 zinit ice as"completion"
 zinit snippet OMZP::docker
@@ -201,3 +201,13 @@ autoload -U compinit && compinit
 
 zinit cdreplay -q
 
+
+# opencode
+export PATH=/home/cipriang/.opencode/bin:$PATH
+
+# bun completions
+[ -s "/home/cipriang/.bun/_bun" ] && source "/home/cipriang/.bun/_bun"
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"
